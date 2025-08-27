@@ -1,0 +1,100 @@
+ERA5_data:
+  variables:
+    surface_variables:
+    - u10
+    - v10
+    - t2m
+    - slp
+    - sstfillwithzero
+    isobar_variables:
+    - u
+    - v
+    - tmp
+    - rh
+    - gph
+    isobar_levels:
+    - 100
+    - 200
+    - 300
+    - 500
+    - 700
+    - 850
+    - 950
+    other_surface_variables:
+    - elevationmaxminstd
+    - landseamask
+train:
+  selected_latlon_dim: 72
+  hour_interval: 6
+  artificial_variables:
+  - vmax
+  patch_size: 4
+  dropout: 0.0
+  num_heads: 16
+  depth: 4
+  total_latlon_dim: 72
+  num_workers: 16
+  batch_size: 1
+  train_val_test_split_year:
+  - 2022
+  - 2023
+  surface_embed_dim: 512
+  isobar_embed_dim: 512
+  scheduler_type: cosine_annealing_warmup
+  min_lr: 1.0e-06
+  max_lr: 3.0e-04
+  weight_decay: 0.001
+  momentum: 0.9
+  cycle_epoch: 10
+  warmup_epoch: 3
+  gamma: 0.8
+  patience: 5
+  num_early_stop: 10
+  num_epoch: 2
+  regression_loss_type: mse
+  output_lead_times:
+  - 6
+  - 12
+  - 18
+  - 24
+  - 30
+  - 36
+  - 42
+  - 48
+  - 54
+  - 60
+  - 66
+  - 72
+  - 78
+  - 84
+  - 90
+  - 96
+  - 102
+  - 108
+  - 114
+  - 120
+  encoder_max_len: 5
+  decoder_max_len: 20
+  output_seq_len: 20
+  n_isobar_levels: 7
+  n_isobar_variables: 5
+  n_surface_variables: 7
+  surface_patch_size:
+  - 4
+  - 4
+  isobar_patch_size:
+  - 7
+  - 4
+  - 4
+  n_artificial_variables: 1
+experiment:
+  center: ERA5
+  train: true
+  fine_tune: false
+  run_dir: ./runs/
+  ckpt_dir: ./runs/ckpt/
+  best_ckpt_filepath: ./runs/ckpt/pretraining_demo.ckpt
+  train_dir: data/pretraining_demo/train
+  val_dir: data/pretraining_demo/val
+  test_dir: data/pretraining_demo/test
+  minor_version: pretraining_demo

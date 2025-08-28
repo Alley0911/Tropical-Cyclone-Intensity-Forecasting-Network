@@ -82,6 +82,9 @@ Please refer to this script for data loading, training loop, and hyperparameter 
 ONNX runtime inference is demonstrated in [`inference_hands_on.ipynb`](./inference_hands_on.ipynb).
 The notebook provides detailed, step-by-step guidance for performing inference using our fine-tuned model.
 
+The ONNX model file can be downloaded from:
+- [ECMWF_IFS_Fine_Tuned.onnx](https://github.com/Alley0911/Tropical-Cyclone-Intensity-Forecasting-Network/releases/download/v1.0/ECMWF_IFS_Fine_Tuned.onnx)
+
 ---
 
 ## ❓ Questions
